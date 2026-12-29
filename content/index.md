@@ -7,6 +7,8 @@ tags:
   - permuseuman
 ---
 
+[Ke Website Utama](https://museumpurnabhaktipertiwi.com)
+
 Selamat datang di **Wiki Museum**, ensiklopedia Museum Purna Bhakti Pertiwi. Wiki ini menghimpun pengetahuan tentang Bapak Soeharto dan Ibu Tien Soeharto, ruang dan koleksi museum, serta ilmu permuseuman.
 
 ## Museum Purna Bhakti Pertiwi
