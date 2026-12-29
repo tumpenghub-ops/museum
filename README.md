@@ -50,4 +50,4 @@ Konten awal dimigrasi 29 Desember 2026 dari
 (10 halaman). Alamat lama itu dipertahankan untuk sementara dan tidak
 dijadikan sumber lagi; repo ini sumber kebenarannya.
 
-Deploy otomatis ke server Museum aktif sejak 29 Desember 2026.
+Deploy otomatis ke server Museum aktif sejak 29 Desember 2026 (merge ke main).
