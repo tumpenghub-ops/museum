@@ -49,3 +49,5 @@ Konten awal dimigrasi 29 Desember 2026 dari
 [museumpurnabhaktipertiwi.com/wiki/](https://museumpurnabhaktipertiwi.com/wiki/)
 (10 halaman). Alamat lama itu dipertahankan untuk sementara dan tidak
 dijadikan sumber lagi; repo ini sumber kebenarannya.
+
+Deploy otomatis ke server Museum aktif sejak 29 Desember 2026.
