@@ -13,3 +13,9 @@ tags:
 - [[permuseuman|Ilmu Permuseuman]]
 - [[rekontekstualisasi-koleksi|Rekontekstualisasi Koleksi]]
 - [[museum-purna-bhakti-pertiwi|Museum Purna Bhakti Pertiwi]]
+
+## Sumber
+
+1. Peter Vergo (ed.), *The New Museology*, Reaktion Books, London, 1989.
+2. Andrea Hauenschild, *Claims and Reality of New Museology*, 1988.
+3. International Council of Museums (ICOM), [Museum Definition](https://icom.museum/en/resources/standards-guidelines/museum-definition/), disetujui di Praha, 24 Agustus 2022.

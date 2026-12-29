@@ -14,3 +14,8 @@ Rekontekstualisasi koleksi adalah upaya menghadirkan kembali makna koleksi museu
 - [[koleksi|Koleksi Museum]]
 - [[new-museum|New Museum]]
 - [[permuseuman|Ilmu Permuseuman]]
+
+## Sumber
+
+1. Gunawan Wahyu Widodo, [Rekontekstualisasi Koleksi Museum Purna Bhakti Pertiwi](https://123dok.com/document/q20079rz-rekontekstualisasi-koleksi-museum-purna-bhakti-pertiwi-gunawan-widodo.html).
+2. Andrea Hauenschild, *Claims and Reality of New Museology*, 1988.
