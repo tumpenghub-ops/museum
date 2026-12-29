@@ -1,0 +1,88 @@
+name: Deploy Wiki Museum
+
+# Deploy otomatis setiap merge ke main (push ke main), plus
+# workflow_dispatch untuk deploy ulang manual commit yang sama.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Satu deploy pada satu waktu; deploy berikutnya antre, tidak dibatalkan.
+concurrency:
+  group: deploy-wiki-museum
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      RELEASES_DIR: ${{ vars.MUSEUM_WIKI_RELEASES_DIR || '/var/www/wiki-releases' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # riwayat penuh untuk tanggal dibuat/diubah
+
+      - name: Build Quartz
+        id: quartz
+        uses: quartz-community/action@v1
+        with:
+          quartz-version: 5.6.0
+          upload-pages-artifact: false
+
+      - name: Deploy ke server Museum
+        env:
+          SSH_HOST: ${{ secrets.MUSEUM_SSH_HOST }}
+          SSH_USER: ${{ secrets.MUSEUM_SSH_USER }}
+          SSH_KEY: ${{ secrets.MUSEUM_SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.MUSEUM_SSH_KNOWN_HOSTS }}
+          OUTPUT_DIR: ${{ steps.quartz.outputs.output }}
+        run: |
+          set -euo pipefail
+          for name in SSH_HOST SSH_USER SSH_KEY SSH_KNOWN_HOSTS; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Secret $name belum diisi. Lihat docs/server-setup.md."
+              exit 1
+            fi
+          done
+          test -f "$OUTPUT_DIR/index.html"
+
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          SSH="ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+          TARGET="$SSH_USER@$SSH_HOST"
+          RELEASE="$RELEASES_DIR/releases/$GITHUB_SHA"
+          TMP="$RELEASES_DIR/releases/.tmp-$GITHUB_SHA"
+
+          $SSH "$TARGET" "mkdir -p '$RELEASES_DIR/releases' && rm -rf '$TMP' && mkdir -p '$TMP'"
+          rsync -az --delete -e "$SSH" "$OUTPUT_DIR/" "$TARGET:$TMP/"
+          $SSH "$TARGET" "
+            set -e
+            rm -rf '$RELEASE'
+            mv '$TMP' '$RELEASE'
+            ln -sfn 'releases/$GITHUB_SHA' '$RELEASES_DIR/.current.tmp'
+            mv -Tf '$RELEASES_DIR/.current.tmp' '$RELEASES_DIR/current'
+            cd '$RELEASES_DIR/releases'
+            ls -1t | grep -v '^\.tmp-' | tail -n +6 | while read -r old; do
+              [ \"\$old\" = '$GITHUB_SHA' ] || rm -rf -- \"\$old\"
+            done
+          "
+          echo "Release $GITHUB_SHA aktif di $RELEASES_DIR/current"
+
+      - name: Verifikasi live
+        run: |
+          set -euo pipefail
+          for i in 1 2 3 4 5; do
+            if curl -fsSL https://wiki.museumpurnabhaktipertiwi.com/ | grep -q "Wiki Museum"; then
+              echo "wiki.museumpurnabhaktipertiwi.com live"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Subdomain tidak merespons seperti yang diharapkan setelah deploy."
+          exit 1
