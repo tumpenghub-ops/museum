@@ -10,7 +10,7 @@ Koleksi Museum Purna Bhakti Pertiwi tercatat 20.687 nomor koleksi, seluruhnya te
 
 ## Catatan presisi angka
 
-Angka 20.687 nomor koleksi adalah angka persis tercatat; untuk publik angka ini lazim dibulatkan menjadi sekitar 20.000 item. Angka lama yang beredar, seperti 17.000-an item (sekitar 2010) dan 13.000-an, mencerminkan pencatatan pada masanya. Tanggal pencatatan angka persis dan apakah angka itu termasuk koleksi perpustakaan masih perlu dikonfirmasi kepada kurator.
+Angka 20.687 nomor koleksi adalah angka persis tercatat; untuk publik angka ini lazim dibulatkan menjadi sekitar 20.000 item. Angka 17.000-an item (sekitar 2010, dari tesis Widodo) mencerminkan pencatatan pada masanya. Angka 13.000-an yang beredar, antara lain di Wikipedia yang merujuk museum.co.id, adalah angka lama dari sumber sekunder dan belum terverifikasi kurator, sehingga tidak disejajarkan dengan angka persis tercatat. Tanggal pencatatan angka persis dan apakah angka itu termasuk koleksi perpustakaan masih perlu dikonfirmasi kepada kurator.
 
 ## Lihat juga
 
