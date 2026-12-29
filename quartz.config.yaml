@@ -1,0 +1,19 @@
+extends: default
+
+configuration:
+  pageTitle: Wiki Museum
+  pageTitleSuffix: " — Wiki Museum"
+  baseUrl: wiki.museumpurnabhaktipertiwi.com
+  locale: id-ID
+
+plugins:
+  # Halaman yang sekarang tidak menampilkan graph view.
+  - source: "@quartz-community/graph"
+    enabled: false
+  - source: "@quartz-community/footer"
+    enabled: true
+    options:
+      links:
+        GitHub: null
+        Discord Community: null
+        Kembali ke website museum: https://museumpurnabhaktipertiwi.com/
