@@ -1,0 +1,26 @@
+name: Build check
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # riwayat penuh untuk tanggal dibuat/diubah
+
+      - name: Build Quartz
+        uses: quartz-community/action@v1
+        with:
+          quartz-version: 5.6.0
+          upload-pages-artifact: false
