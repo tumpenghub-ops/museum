@@ -8,6 +8,10 @@ tags:
 
 Koleksi Museum Purna Bhakti Pertiwi tercatat 20.687 nomor koleksi, seluruhnya teregistrasi dan terinventarisasi. Koleksi meliputi cendera mata dari para pemimpin dunia, tanda penghargaan, tekstil, lukisan, keris, wayang, foto, dan buku.
 
+## Catatan presisi angka
+
+Angka 20.687 nomor koleksi adalah angka persis tercatat; untuk publik angka ini lazim dibulatkan menjadi sekitar 20.000 item. Angka lama yang beredar, seperti 17.000-an item (sekitar 2010) dan 13.000-an, mencerminkan pencatatan pada masanya. Tanggal pencatatan angka persis dan apakah angka itu termasuk koleksi perpustakaan masih perlu dikonfirmasi kepada kurator.
+
 ## Lihat juga
 
 - [[museum-purna-bhakti-pertiwi|Museum Purna Bhakti Pertiwi]]
